@@ -257,7 +257,7 @@ export const projectsData = [
       'EJS',
       'Bootstrap',
     ],
-    githubUrl: 'https://github.com/agrawalprashant2006-stack/WanderLust-New',
+    githubUrl: 'https://github.com/agrawalprashant2006-stack/MAJOR_PROJECT-WanderLust-',
     liveDemoUrl: null, // Replace with deployed URL once live
     screenshots: [
       {
