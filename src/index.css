@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(180deg, #020617 0%, #071129 28%, #100829 62%, #020617 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Subtle cosmic starfield background inspired by deep-space developer portfolios */
+.starfield-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.starfield-layer::before,
+.starfield-layer::after {
+  content: '';
+  position: absolute;
+  inset: -300px 0 0 0;
+  background-repeat: repeat;
+  background-size: 900px 320px;
+}
+
+.starfield-layer::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 70px 40px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 190px 110px, rgba(147, 197, 253, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 340px 60px, rgba(196, 181, 253, 0.45), transparent),
+    radial-gradient(1px 1px at 510px 180px, rgba(255, 255, 255, 0.38), transparent),
+    radial-gradient(1.5px 1.5px at 680px 90px, rgba(56, 189, 248, 0.42), transparent),
+    radial-gradient(1px 1px at 820px 240px, rgba(255, 255, 255, 0.42), transparent);
+  animation: starsDrift 42s linear infinite, starsTwinkle 4s ease-in-out infinite alternate;
+}
+
+.starfield-layer::after {
+  background-image:
+    radial-gradient(1px 1px at 120px 210px, rgba(167, 139, 250, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 270px 270px, rgba(255, 255, 255, 0.32), transparent),
+    radial-gradient(1px 1px at 450px 85px, rgba(96, 165, 250, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 610px 250px, rgba(192, 132, 252, 0.32), transparent),
+    radial-gradient(1px 1px at 770px 130px, rgba(255, 255, 255, 0.35), transparent);
+  animation: starsDrift 65s linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes starsDrift {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-320px);
+  }
+}
+
+@keyframes starsTwinkle {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes violetAuraPulse {
+  0% {
+    box-shadow:
+      0 0 24px rgba(120, 60, 255, 0.35),
+      0 0 54px rgba(139, 92, 246, 0.25),
+      0 0 90px rgba(56, 189, 248, 0.14);
+  }
+  100% {
+    box-shadow:
+      0 0 34px rgba(120, 60, 255, 0.55),
+      0 0 72px rgba(139, 92, 246, 0.4),
+      0 0 115px rgba(56, 189, 248, 0.22);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.violet-aura-ring {
+  animation: violetAuraPulse 2.6s ease-in-out infinite alternate;
+}
+
+.neon-text-gradient {
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6, #e879f9, #22d3ee);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s ease infinite;
+}
+
+/* Dual-layer gradient border cards */
+.gradient-border-card {
+  background:
+    linear-gradient(#0b1224, #0b1224) padding-box,
+    linear-gradient(135deg, rgba(59, 130, 246, 0.55), rgba(139, 92, 246, 0.55), rgba(56, 189, 248, 0.4)) border-box;
+  border: 1px solid transparent;
+}
+
+.gradient-border-card-strong {
+  background:
+    linear-gradient(#0b1224, #0d1329) padding-box,
+    linear-gradient(135deg, #3b82f6, #8b5cf6, #38bdf8) border-box;
+  border: 1.5px solid transparent;
+}
+
+/*Animated rainbow-glow button border on hover (inspired by reference resume pill)*/
+.btn-glow-border {
+  background:
+    linear-gradient(#0b1224, #0b1224) padding-box,
+    linear-gradient(135deg, rgba(59, 130, 246, 0.6), rgba(139, 92, 246, 0.6)) border-box;
+  border: 1.5px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-glow-border:hover {
+  background:
+    linear-gradient(#0f172a, #0f172a) padding-box,
+    linear-gradient(135deg, #22d3ee, #8b5cf6, #f472b6, #facc15) border-box;
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.42);
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #60a5fa, #a78bfa);
+}
